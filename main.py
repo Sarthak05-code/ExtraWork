@@ -28,6 +28,12 @@ def main():
         else:
             print(f"The values are {value1}, {value2}")
 
+    name = "Sarthak"
+    tuple_set = (1 , "Sarthak" , 20.0)
+    print(f"You name is {name}")
+
+    print(f"The value in the tuple are : {tuple_set}")
+
 
 if __name__ == "__main__":
     main()
