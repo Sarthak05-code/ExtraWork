@@ -1,0 +1,92 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    margin: 0;
+    padding: 0 0 30px;
+}
+.topbar {
+    background: #2a7de1;
+    color: #fff;
+    padding: 10px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar h2 {
+    margin: 0;
+}
+.topbar a {
+    color: #fff;
+}
+.card {
+    background: #fff;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #0002;
+}
+.card.small {
+    max-width: 320px;
+    margin-top: 80px;
+    text-align: center;
+}
+input,
+select {
+    padding: 8px;
+    margin: 4px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+#studentForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+#studentForm button {
+    grid-column: span 1;
+}
+button {
+    background: #2a7de1;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button.red {
+    background: #d9534f;
+}
+button.grey {
+    background: #777;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+th,
+td {
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background: #eef3f9;
+}
+.thumb {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.error {
+    color: #c0392b;
+}
+.success {
+    color: #27ae60;
+}
+#msg {
+    min-height: 18px;
+    font-weight: bold;
+}
