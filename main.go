@@ -86,6 +86,18 @@ func abs(n float64) float64 {
 	return n
 }
 
+// reverse an array
+func rev(arr []int) {
+	// len will make index start/end from 1 , we need it to be at 0 
+	// so we add - 1 to allow the one to be treated as 0.
+	n := len(arr) - 1
+	new_array := make([]int, 0, len(arr))
+	for i := n; i >= 0; i-- {
+		new_array = append(new_array, arr[i])
+	}
+	fmt.Println(new_array)
+}
+
 func main() {
 
 	numbers := []int{170, 45, 75, 90, 802, 24, 2, 66}
@@ -105,4 +117,7 @@ func main() {
 	}
 	fmt.Printf("The WinRate : %.2f\n", match)
 	fmt.Printf("Your winrate is %.2f\n", wr)
+
+	array_test := []int{1, 2, 3, 4, 5, 6}
+	rev(array_test)
 }
