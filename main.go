@@ -97,6 +97,9 @@ func rev(arr []int) {
 	}
 	fmt.Println(new_array)
 }
+func new_new_line(text string) {
+	fmt.Println(text + "\n\n")
+}
 
 func main() {
 
