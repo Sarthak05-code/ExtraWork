@@ -1,0 +1,14 @@
+-- WE WANT TO PRINT CUSTOMER ALONG WITH THE ORDER ONLY FOR ORDER THAT HAVE BEEN PLACED
+SELECT C.NAME, O.ORDER_NAME
+FROM CUSTOMERS C
+INNER JOIN
+ORDERS O
+ON C.ID = O.ID;
+
+// make a procedure to display_all() data
+
+create or replace procedure display_all()
+language sql
+$$ 
+    select * from customers;
+$$
