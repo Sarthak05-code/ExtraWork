@@ -1,0 +1,13 @@
+{
+  "name": "Sarthak",
+  "age": 12,
+  "course": "BCA",
+  "semester": "5",
+  "subjects": [
+    "Computer Networking",
+    "MIS & E-Business",
+    "DotNet Technology",
+    "Introduction to Management",
+    "Computer Graphics and Animation"
+  ]
+}

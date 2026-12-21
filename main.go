@@ -1,55 +1,41 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
-	"strings"
+	"log"
+	"os"
 )
 
-// Caller represents a user whose identifying information
-// can be displayed with a partially masked email address.
-type Caller struct {
-	UUID      int64
-	user_name string
-	email     string
-}
-
-// safe_print displays the caller's ID, username, and email address.
-// It masks the email's local part with asterisks while preserving
-// the original domain.
-//
-// Example:
-//
-//	sarthak@gmail.com -> *******@gmail.com
-func safe_print(c *Caller) {
-	// Separate the email's local part from its domain.
-	email_parts := strings.Split(c.email, "@")
-
-	// Determine how many characters need to be masked.
-	user_name_len := len(email_parts[0])
-
-	// Generate an equivalent number of masking characters.
-	censored_email := strings.Repeat("*", user_name_len)
-
-	// Reconstruct the email using the masked local part.
-	safe_email := censored_email + "@" + email_parts[1]
-
-	fmt.Printf(
-		"ID: %v | Username: %v | Email: %v\n",
-		c.UUID,
-		c.user_name,
-		safe_email,
-	)
+type UserData struct {
+	Name     string   `json:"name"`
+	Age      int      `json:"age"`
+	Course   string   `json:"course"`
+	Semester string   `json:"semester"`
+	Subject  []string `json:"subjects"`
 }
 
 func main() {
-	caller := Caller{
-		101, "Sarthak", "sarthak@gmail.com",
+	file, err := os.ReadFile("value.json")
+
+	if err != nil {
+
+		log.Fatal(err)
+		return
 	}
 
-	caller_Second := Caller{
-		102, "Sagar", "thapasagarkumar@gmail.com",
+	var user UserData
+
+	if err := json.Unmarshal(file, &user); err != nil {
+		log.Fatal(err)
+		return
 	}
 
-	safe_print(&caller)
-	safe_print(&caller_Second)
+	fmt.Printf("Name : %v | Age : %v | Course : %v | Semester : %v \n", user.Name, user.Age, user.Course, user.Semester)
+	fmt.Printf("Subjects : \n")
+	for idx, val := range user.Subject {
+		fmt.Printf("%d | %v \n", idx + 1, val)
+	}
+	fmt.Println()
+
 }
