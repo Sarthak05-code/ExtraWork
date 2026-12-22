@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Student Management System</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Management System</h1>
+
+        <form action="" id="studentForm" novalidate>
+            <input type="hidden" name="id" id="id">
+            <input type="text" id="name" name="name" placeholder="Name...">
+            <input type="text" id="name" name="name" placeholder="Name...">
+            <input type="email" id="email" name="email" placeholder="Email...">
+            <input type="text" id="phone" name="phone" placeholder="Phone...">
+            <select name="course" id="course">
+                <option value="">Select Course</option>
+                <option value="BCA">BCA</option>
+                <option value="BBA">BBA</option>
+                <option value="CSIT">CSIT   </option>
+            </select>
+            <button type="submit" id="saveBtn">Add Student</button>
+            <button type="button" id="cancelBtn">Cancel</button>
+        </form>
+
+        <p id="message"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Course</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="studentList"></tbody>
+        </table>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
