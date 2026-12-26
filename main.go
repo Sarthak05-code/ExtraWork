@@ -1,47 +1,37 @@
 package main
 
-import (
-	"encoding/json"
-	"fmt"
-	"log"
-	"os"
-)
+import "fmt"
 
-type UserData struct {
-	Name       string   `json:"name"`
-	Age        int      `json:"age"`
-	Course     string   `json:"course"`
-	Semester   string   `json:"semester"`
-	Subject    []string `json:"subjects"`
-	TotalMarks int      `json:"total_marks"`
-}
-
-func overflow() {
-
-}
-
+// fx = x * x - 1
 func main() {
-	file, err := os.ReadFile("value.json")
+	n, i := 0, 0
+	a, b, h, x, sum := 0.0, 0.0, 0.0, 0.0, 0.0
 
+	fmt.Println("Enter lower and upper limit")
+	_, err := fmt.Scanln(&a, &b)
 	if err != nil {
-
-		log.Fatal(err)
+		fmt.Println("Error : ", err)
 		return
 	}
 
-	var user UserData
-
-	if err := json.Unmarshal(file, &user); err != nil {
-		log.Fatal(err)
+	fmt.Printf("Enter number of interval : ")
+	_, errr := fmt.Scanln(&n)
+	if errr != nil {
+		fmt.Println("Error : ", errr)
 		return
 	}
 
-	fmt.Printf("Name : %v | Age : %v | Course : %v | Semester : %v \n", user.Name, user.Age, user.Course, user.Semester)
-	fmt.Printf("Subjects : \n")
-	for idx, val := range user.Subject {
-		fmt.Printf("%d | %v \n", idx+1, val)
+	h = (b - a) / float64(n)
+
+	for i = 0; i <= n; i++ {
+		x = a + float64(i)*h
+
+		if i == 0 || i == n {
+			sum += x * x
+		} else {
+			sum += 2 * x * x
+		}
 	}
-	fmt.Printf("TotalMarks : %v", user.TotalMarks)
-	fmt.Println()
+	fmt.Printf("The answer is : %v", (h/2)*sum)
 
 }
